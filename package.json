@@ -1,0 +1,15 @@
+{
+  "name": "adhyayan-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "node scripts/dev.js",
+    "build": "npm --prefix FrontendStudent run build && npm --prefix FrontendTeacher run build",
+    "lint": "npm --prefix FrontendStudent run lint && npm --prefix FrontendTeacher run lint",
+    "test": "npm --prefix Backend test",
+    "reindex": "npm --prefix Backend run reindex --"
+  }
+}

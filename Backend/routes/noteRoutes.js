@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { authorizeRoles } from "../middleware/authMiddleware.js";
+import { uploadNote, getNotes, getNoteFile, getNotesByClassroom, reindexNote, deleteNote } from "../controllers/noteController.js";
+const router = Router();
+const teacher = authorizeRoles("teacher");
+router.post("/upload", teacher, uploadNote);
+router.get("/", teacher, getNotes);
+router.get("/classroom/:classroomId", getNotesByClassroom);
+router.get("/file/:fileId", getNoteFile);
+router.post("/:noteId/reindex", teacher, reindexNote);
+router.delete("/:noteId", teacher, deleteNote);
+export default router;
